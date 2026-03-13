@@ -14,22 +14,18 @@ router.get("/top-searches", async (req, res) => {
 
     const topSearches = await Search.aggregate([
       {
-        // Group by search term and count occurrences
         $group: {
           _id: "$term",
           count: { $sum: 1 },
         },
       },
       {
-        // Sort by count (highest first)
         $sort: { count: -1 },
       },
       {
-        // Limit to top 5
         $limit: 5,
       },
       {
-        // Rename _id to term
         $project: {
           _id: 0,
           term: "$_id",
@@ -85,7 +81,7 @@ router.post("/search", isAuthenticated, async (req, res) => {
         headers: {
           Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`,
         },
-      }
+      },
     );
 
     // Step 3: Format results
